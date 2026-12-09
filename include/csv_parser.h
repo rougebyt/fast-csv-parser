@@ -1,6 +1,8 @@
 #ifndef CSV_PARSER_H
 #define CSV_PARSER_H
 
+#include <stddef.h>
+
 typedef struct {
     char **fields;
     int field_count;

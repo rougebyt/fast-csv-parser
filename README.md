@@ -1,8 +1,8 @@
 
 <h1 align="center">fast-csv-parser</h1>
 <p align="center">
-  <strong>Fast CSV parser in C — 3–5× faster than Python</strong><br>
-  <i>Memory-mapped, zero-copy, lightweight</i>
+  <strong>Small CSV parser in C</strong><br>
+  <i>Memory-mapped input with heap-backed parsing</i>
 </p>
 <p align="center">
   <a href="#installation">Install</a> •
@@ -23,11 +23,10 @@
 
 ## Why This Exists
 
-Parsing large CSV files in Python is **slow** due to interpreter overhead.  
-`fast-csv-parser` uses **memory mapping (`mmap`)** and **zero-copy parsing** to read millions of rows in **seconds**, not minutes.
+`fast-csv-parser` is a small C library and command-line tool for reading CSV records. It maps non-empty input files with `mmap`, copies the mapped bytes into a heap buffer, and creates heap-backed field strings as records are parsed.
 
-- No per-field allocation  
-- No Python overhead  
+- No external CSV library
+- Heap-backed field strings are owned by the current parser row
 - CLI + embeddable library  
 - Built for **Linux & WSL2**
 
@@ -37,8 +36,8 @@ Parsing large CSV files in Python is **slow** due to interpreter overhead.
 
 | Feature                     | Status  |
 |----------------------------|---------|
-| Memory-mapped I/O          | Done |
-| Zero-copy field extraction | Done |
+| Memory-mapped file input   | Done (copied to heap) |
+| Heap-backed field parsing  | Done |
 | Custom delimiter & quote   | Done |
 | CLI + library              | Done |
 | Docker build               | Done |
@@ -155,16 +154,7 @@ int main() {
 $ make bench
 ```
 
-**1M rows × 5 cols (~57 MB CSV)**
-
-| Parser         | Time   | Speedup |
-|----------------|--------|---------|
-| Python `csv`   | 4.75s  | 1.0×    |
-| **C Parser**   | **1.70s** | **2.8×** |
-
-> Realistic speedup under fair I/O conditions  
-> Zero-copy + `mmap` = still **massive memory savings**  
-> See [`examples/benchmark.py`](./examples/benchmark.py)
+`make bench` generates a 1-million-row input when needed and compares elapsed time with Python's `csv` reader. Results depend on the machine, filesystem cache, and run conditions; no fixed speedup or memory-saving claim is made. The parser currently copies mapped input into heap memory and allocates field strings while parsing.
 
 ---
 
