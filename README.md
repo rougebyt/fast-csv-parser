@@ -16,7 +16,6 @@
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20WSL2-blue" />
   <img src="https://img.shields.io/badge/WSL2-Recommended-4B8BBE" />
   <img src="https://github.com/rougebyt/fast-csv-parser/actions/workflows/ci.yml/badge.svg" />
-  <img src="https://img.shields.io/github/stars/rougebyt/fast-csv-parser?style=social" />
 </p>
 
 ---
@@ -197,7 +196,6 @@ MIT © Moibon Dereje
 ---
 
 <p align="center">
-  <img src="https://img.shields.io/github/forks/rougebyt/fast-csv-parser?style=social" />
   <br><br>
   <i>Built with performance in mind.</i>
 </p>
